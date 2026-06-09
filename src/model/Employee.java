@@ -47,5 +47,15 @@ public class Employee {
         return  this.salary = salary;
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Employee employee = (Employee) o;
+        return Objects.equals(name, employee.name) && Objects.equals(department, employee.department) && Objects.equals(position, employee.position) && Objects.equals(salary, employee.salary);
+    }
 
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, department, position, salary);
+    }
 }

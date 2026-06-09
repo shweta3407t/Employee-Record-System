@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/file-based-todo.iml" filepath="$PROJECT_DIR$/file-based-todo.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Employee-Record.iml" filepath="$PROJECT_DIR$/Employee-Record.iml" />
     </modules>
   </component>
 </project>

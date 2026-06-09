@@ -1,5 +1,6 @@
 package service;
 
+import model.Employee;
 import utils.InputHandler;
 import utils.Validator;
 
@@ -8,7 +9,7 @@ import java.util.Scanner;
 
 public class EmployeeService {
 
-    public static void addEmp(Scanner sc, HashMap<Integer, model.Employee> emps) {
+    public static void addEmp(Scanner sc, HashMap<Integer, model.Employee> emp) {
         boolean isRunning = true;
         while (isRunning) {
             System.out.print("ENTER EMP ID: ");
@@ -21,13 +22,13 @@ public class EmployeeService {
                     continue;
                 }
 
-                if (emps.containsKey(id)) {
+                if (emp.containsKey(id)) {
                     System.out.println("----EMPLOYEE ALREADY EXIST-----");
                     isRunning = false;
                     continue;
                 }
             } catch (Exception e) {
-                System.out.println("----ID SHOULD BE NUMARIC----");
+                System.out.println("----ID SHOULD BE NUMERIC----");
             }
 
             String name = InputHandler.getEmpName(sc);
@@ -36,7 +37,7 @@ public class EmployeeService {
             int sal = InputHandler.getEmpSalary(sc);
 
             model.Employee employee = new model.Employee(name, dep, pos, sal);
-            emps.put(id, employee);
+            emp.put(id, employee);
 
             System.out.println("----- EMPLOYEE ADDED -----");
             isRunning = false;
@@ -68,7 +69,7 @@ public class EmployeeService {
 
         System.out.println("""
                 WHAT YOU WANT TO UPDATE ?
-                1.NAME   2.DEPARTMENET   3.POSITION   4.SALARY 5.EXIT UPDATE
+                1.NAME   2.DEPARTMENT   3.POSITION   4.SALARY 5.EXIT UPDATE
                 """);
         System.out.print("ENTER CHOICE : ");
         int choice = sc.nextInt();
@@ -130,7 +131,7 @@ public class EmployeeService {
             case 5:
                 break;
             default:
-                System.out.println("---INVALIDE OPTION SELECTED---");
+                System.out.println("---INVALID OPTION SELECTED---");
                 break;
         }
 
@@ -145,7 +146,7 @@ public class EmployeeService {
     }
 
 
-    public static void searchEmp(Integer id, HashMap<Integer, model.Employee> emp) {
+    public static void searchById(Integer id, HashMap<Integer, model.Employee> emp) {
         if (emp.containsKey(id)) {
             model.Employee value = emp.get(id);
 
@@ -159,29 +160,55 @@ public class EmployeeService {
             System.out.println("DEPARTMENT : " + value.getDepartment());
             System.out.println("POSITION : " + value.getPosition());
             System.out.println("SALARY : " + value.getSalary());
+            System.out.println("----------------------------------------");
+
         } else
             System.out.println("----EMPLOYEE DOES NOT EXIST----");
     }
 
 
-//    // search by name
-//    public static void searchEmp(String name, HashMap<Integer, Employee> emp) {
-//        // boolean hasApple = map.containsValue("Apple");
-//
-//        boolean hasName = emp.containsValue(name
-//
-//        );
-//        if (hasName) {
-//
-//        } else
-//            System.out.println("---DOES NOT EXISST---");
-//
-//    }
+    // search by name
+    public static void searchByName(String name, HashMap<Integer, model.Employee> emp) {
+
+        for(Employee employee : emp.values()){
+            if( employee.getName().equalsIgnoreCase(name)){
+
+
+
+                System.out.println("----------------------------------------");
+                System.out.println("NAME :" +  employee.getName());
+                System.out.println("DEPARTMENT : " +  employee.getDepartment());
+                System.out.println("POSITION : " +  employee.getPosition());
+                System.out.println("SALARY : " +  employee.getSalary());
+
+                System.out.println("----------------------------------------");
+
+
+            }
+        }
+
+    }
+
+
+
+
 //
 //    // search by department
-//    public static void searchEmpDep(String dep, HashMap<Integer, Employee> emp) {
-//
-//    }
+public static void searchDepartment(String  dep, HashMap<Integer, model.Employee> emp) {
+
+    for(Employee employee : emp.values()){
+        if( employee. getDepartment().equalsIgnoreCase( dep)){
 
 
-}
+
+            System.out.println("----------------------------------------");
+            System.out.println("NAME :" +  employee.getName());
+            System.out.println("DEPARTMENT : " +  employee.getDepartment());
+            System.out.println("POSITION : " +  employee.getPosition());
+            System.out.println("SALARY : " +  employee.getSalary());
+
+
+        }
+    }
+
+}}

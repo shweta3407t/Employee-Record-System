@@ -10,7 +10,7 @@ public class InputHandler {
         System.out.print("ENTER EMP NAME : ");
         String name = sc.nextLine();
 
-        if (Validator.isNumeric(name)) {
+        if (!Validator. isNumeric(name)) {
             System.out.println("----NAME SHOULD BE STRING ONLY ----");
             return getEmpName(sc);
         }
@@ -22,9 +22,9 @@ public class InputHandler {
         System.out.print("ENTER EMP DEPARTMENT : ");
         String dep = sc.nextLine();
 
-        if (Validator.isNumeric(dep)) {
+        if (!Validator. isNumeric(dep)) {
             System.out.println("----DEPARTMENT SHOULD BE STRING ONLY ----");
-            return getEmpDepartment(sc);
+              getEmpDepartment(sc);
         }
         return dep;
     }
@@ -33,10 +33,11 @@ public class InputHandler {
         // pos
         System.out.print("ENTER EMP POSITION : ");
         String pos = sc.nextLine();
-
-        if (Validator.isNumeric(pos)) {
+        System.out.println("**********");
+        if (!Validator. isNumeric(pos)) {
+            System.out.println("&&&&&&&&&&&");
             System.out.println("----POSITION SHOULD BE STRING ONLY ----");
-            return getEmpPosition(sc);
+              getEmpPosition(sc);
         }
         return pos;
     }
@@ -47,26 +48,18 @@ public class InputHandler {
 
 
         if (!Validator.isValidId(sal)) {
-
-            return getEmpSalary(sc);
+            System.out.println("SALARY SHOULD BE NUMERIC");
+             getEmpSalary(sc);
         }
-//        try {
-//            if (Validator.isValidId(sal)) {
-//
-//                return getEmpSalary(sc);
-//            }
-//        } catch (Exception e) {
-//            System.out.println("----SALARY SHOULD BE NUMARIC-----");
-//
-//
-//        }
+
+
 
 
         return sal;
     }
 
 
-    public static void calculateSalary(Scanner sc, HashMap<Integer, Employee> emp) {
+    public static void calculateSalary(Scanner sc, HashMap<  Integer, Employee> emp) {
 
         int totalsalary = 0;
         int sal = getEmpSalary(sc);

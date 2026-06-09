@@ -21,30 +21,31 @@ public class SearchHandler {
                 System.out.println("ENTER EMP ID : ");
                 Integer id = sc.nextInt();
                 sc.nextLine();
-                service.EmployeeService.searchEmp(id, emp);
+
+                service.EmployeeService. searchById(id, emp);
 
                 break;
 
             case 2:
-                System.out.println("ENTER EMP ID : ");
+                System.out.println("ENTER EMP NAME : ");
                 Integer name = sc.nextInt();
                 sc.nextLine();
-                service.EmployeeService.searchEmp(name, emp);
+                service.EmployeeService. searchById(name, emp);
 
                 break;
 
             case 3:
-                System.out.println("ENTER EMP ID : ");
-                Integer dep = sc.nextInt();
+                System.out.println("ENTER EMP DEPARTMENT : ");
+                 String dep = sc.next();
                 sc.nextLine();
-                service.EmployeeService.searchEmp(dep, emp);
+                service.EmployeeService. searchDepartment(dep, emp);
 
                 break;
             case 4:
 
                 break;
             default:
-                System.out.println("INVALIDE OPTION SELECTED ");
+                System.out.println("INVALID OPTION SELECTED ");
                 break;
         }
     }

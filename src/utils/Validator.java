@@ -17,6 +17,8 @@ public class Validator {
 
 
 
+
+
         return   true;
     }
 
@@ -27,11 +29,9 @@ public class Validator {
 
 
         if(value.matches( "[\\d]")){
-
-            return     true;
-
-        }
-        return      false;
+            return      false;
+    }
+        return       true;
     }
 
 }
