@@ -41,10 +41,14 @@ public class InputHandler {
         }
         return pos;
     }
+    static  int sal;
+    static  int totalSalary = 0;
 
     public static int getEmpSalary(Scanner sc) {
         System.out.print("ENTER EMP SALARY : ");
-        int sal = sc.nextInt();
+         sal = sc.nextInt();
+
+         totalSalary+=sal;
 
 
         if (!Validator.isValidId(sal)) {
@@ -56,18 +60,12 @@ public class InputHandler {
 
 
         return sal;
+
     }
 
 
-    public static void calculateSalary(Scanner sc, HashMap<  Integer, Employee> emp) {
-
-        int totalsalary = 0;
-        int sal = getEmpSalary(sc);
-
-        totalsalary += sal;
-
-
-        System.out.println("TOTAL SALARY EXPENDITURE : " + totalsalary);
+    public static void calculateSalary(Scanner sc, HashMap<  Integer, model.Employee> emp) {
+        System.out.println("TOTAL SALARY EXPENDITURE : " + totalSalary);
 
     }
 
